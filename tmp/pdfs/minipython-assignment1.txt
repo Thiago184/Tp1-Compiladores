@@ -1,0 +1,301 @@
+--- PAGE 1 ---
+Trabalho Prático 1 — Análise Léxica e Sintática
+Trabalho Prático 1 — Análise Léxica e Sintática
+Disciplina: BCC328 — Construção de Compiladores I
+Professor: Rodrigo Ribeiro
+Entrega: consultar Moodle
+1. Objetivos
+Neste trabalho você irá:
+1. Implementar umanalisador léxicocapaz de reconhecer todos os tokens da linguagem MiniPython,
+incluindo a geração correta dos tokens especiaisINDENT, DEDENT e NEWLINE que delimitam blocos por
+indentação.
+2. Propor umagramática livre de contexto (GLC)não ambígua para a linguagem MiniPython que
+capture corretamente a precedência e a associatividade dos operadores.
+3. Implementar umanalisador sintático descendente recursivoguiado pela GLC proposta.
+4. Implementar umanalisador sintático baseado em PEG(Parsing Expression Grammar ).
+5. Implementar umanalisador sintático LALRusando o gerador Happy.
+6. Expor os quatro componentes por meio de umainterface de linha de comandounificada.
+2. Analisador Léxico
+Implemente umanalisador léxico(scanner) que reconheça os seguintes tokens da linguagem:
+Token Expressão Regular / Descrição
+INT_LIT Sequência de dígitos decimais (com_ opcional como separador)
+FLOAT_LIT Dígitos com ponto decimal e/ou expoentee/E
+STRING_LIT Delimitada por "..." ou '...', com sequências de escape padrão
+BOOL_LIT True e False
+IDENT [a-zA-Z_][a-zA-Z0-9_]* (exceto palavras reservadas)
+Palavras
+reservadas
+and break bool class continue def elif else False float for if in int lambda None not
+or pass return self str True while
+INDENT Aumento de nível de indentação (ver seção 4.5 da especificação)
+DEDENT Redução de nível de indentação
+NEWLINE Fim de linha lógica
+Operadores + - * / // % ** == != < <= > >= = += -= *= /= //= %=
+Pontuação ( ) [ ] , : . ->
+Comentário # até o fim da linha (descartado)
+O analisador deve ainda:
+• Implementar o algoritmo de geração deINDENT/DEDENT/NEWLINE descrito na seção 4.5 da especificação.
+Linhas em branco, linhas só com comentários e linhas dentro de parênteses ou colchetes abertos não
+geram esses tokens.
+1
+--- PAGE 2 ---
+• Ignorar espaços em branco que não afetam a indentação.
+• Reportar, com linha e coluna, qualquer caractere inválido ou indentação inconsistente encontrados.
+• Produzir uma sequência de tokens no formato descrito na seção 2.2.
+Você pode construir um analisador léxico ad-hoc ou utilizar o gerador Alex.
+2.1 Formato de Mensagens de Erro
+Toda mensagem de erro produzida pelo compilador — seja léxica, sintática ou semântica — deve obedecer ao
+seguinte formato, emitida na saída de erro padrão (stderr):
+<file>:<line>:<column>: error: <message>
+Exemplos:
+fib.mpy:3:12: error: invalid character: '@'
+mdc.mpy:7:1: error: invalid indentation level: 3 is not in the indentation stack
+calc.mpy:5:10: error: expected ':', got 'int'
+O arquivo de referência para as mensagens esperadas é o arquivo.err correspondente a cada programa
+inválido, disponibilizado junto com os exemplos. A implementação deve produzir exatamente a(s) linha(s)
+presentes no arquivo.err para que o caso de teste seja considerado aprovado.
+2.2 Formato de Saída do--lex
+Com a flag--lex, o compilador imprime uma linha por token na saída padrão (stdout), no formato:
+<linha>:<coluna> <token>
+<linha> e <coluna> são inteiros (base 1) indicando a posição do primeiro caractere do token no arquivo-fonte.
+<token> é o nome do construtor Haskell do tipoToken, seguido do valor quando o construtor carrega dados.
+A tabela a seguir lista todos os nomes usados:
+Lexema Construtor na saída
+Literal inteiro (ex.:42) TkIntLit 42
+Literal de ponto flutuante TkFloatLit 3.14
+Literal de string TkStrLit "hello"
+True / False TkBoolLit True / TkBoolLit False
+Identificador (ex.: foo) TkIdent "foo"
+and TkAnd
+break TkBreak
+bool TkBoolKw
+class TkClass
+continue TkContinue
+def TkDef
+elif TkElif
+else TkElse
+float TkFloatKw
+for TkFor
+if TkIf
+in TkIn
+int TkIntKw
+lambda TkLambda
+None TkNoneKw
+not TkNot
+or TkOr
+pass TkPass
+return TkReturn
+2
+--- PAGE 3 ---
+Lexema Construtor na saída
+self TkSelf
+str TkStrKw
+while TkWhile
+Aumento de indentação TkIndent
+Redução de indentação TkDedent
+Fim de linha lógica TkNewline
++ TkPlus
+- TkMinus
+* TkStar
+/ TkSlash
+// TkDSlash
+% TkPercent
+** TkDStar
+== TkEqEq
+!= TkNeq
+< TkLt
+<= TkLe
+> TkGt
+>= TkGe
+= TkAssign
++= TkPlusEq
+-= TkMinusEq
+*= TkStarEq
+/= TkSlashEq
+//= TkDSlashEq
+%= TkPercentEq
+( TkLParen
+) TkRParen
+[ TkLBracket
+] TkRBracket
+, TkComma
+: TkColon
+. TkDot
+-> TkArrow
+Fim de arquivo TkEOF
+O token TkEOF é sempre o último e é impresso com posição0:0.
+Regras adicionais:
+• TkNewline é emitido ao final de cada linha lógica que contribui para a estrutura de blocos.
+• TkIndent é emitido uma vez quando o nível de indentação aumenta.
+• TkDedent é emitido uma vez para cada nível de indentação encerrado.
+• Linhas em branco, comentários e linhas dentro de parênteses ou colchetes abertos não geramTkNewline,
+TkIndent nem TkDedent.
+Exemplo. Para o programa:
+def fib(n: int) -> int:
+if n <= 1:
+return n
+return fib(n - 1) + fib(n - 2)
+A saída dempyc --lex fib.mpy deve ser:
+3
+--- PAGE 4 ---
+1:1 TkDef
+1:5 TkIdent "fib"
+1:8 TkLParen
+1:9 TkIdent "n"
+1:10 TkColon
+1:12 TkIntKw
+1:15 TkRParen
+1:17 TkArrow
+1:20 TkIntKw
+1:23 TkColon
+1:24 TkNewline
+2:5 TkIndent
+2:5 TkIf
+2:8 TkIdent "n"
+2:10 TkLe
+2:13 TkIntLit 1
+2:14 TkColon
+2:15 TkNewline
+3:9 TkIndent
+3:9 TkReturn
+3:16 TkIdent "n"
+3:17 TkNewline
+3:17 TkDedent
+4:5 TkReturn
+4:12 TkIdent "fib"
+4:15 TkLParen
+4:16 TkIdent "n"
+4:18 TkMinus
+4:20 TkIntLit 1
+4:21 TkRParen
+4:23 TkPlus
+4:25 TkIdent "fib"
+4:28 TkLParen
+4:29 TkIdent "n"
+4:31 TkMinus
+4:33 TkIntLit 2
+4:34 TkRParen
+4:35 TkNewline
+4:35 TkDedent
+0:0 TkEOF
+3. Analisador Sintático Descendente Recursivo
+Implemente umanalisador descendente recursivo (mega-parsec)guiado pela GLC proposta:
+• Cada não-terminal da gramática deve corresponder a uma função no código.
+• O analisador deve construir umaárvore sintática abstrata (AST)em memória, mantendo informações
+de posição (linha e coluna) em cada nó.
+• Em caso de erro sintático, reporte a posição (linha e coluna) do token inesperado e a produção sendo
+analisada.
+• A AST deve ser impressa no formato de árvore ASCII produzido pela funçãodrawTree do módulo
+Data.Tree da biblioteca padrão. Para isso, implemente uma função toTree :: Program -> Tree
+String (ou variantes paraStmt e Expr) que converte cada nó da AST em umTree String , onde o
+4
+--- PAGE 5 ---
+rótulo de cada nó é uma string descrevendo o construtor e seus campos atômicos, e os filhos são os
+sub-nós recursivos. A impressão final é obtida computStrLn (drawTree (toTree prog)) . Vocênão
+deve utilizar instâncias deShow geradas automaticamente pelo compilador Haskell para a impressão da
+AST.
+Exemplo de saída para o programax: int = 1 + 2 :
+Program
+|
+`- SAssign x
+|
+`- EBinOp Add
+|
++- EInt 1
+|
+`- EInt 2
+• Blocos são delimitados pelos tokensINDENT e DEDENT; trate-os como análogos às chaves{ } de linguagens
+baseadas em C.
+• Expressões lambda (lambda x, y: expr ) são expressões primárias; o corpo é uma única expressão e os
+parâmetros não possuem anotações de tipo.
+4. Analisador Sintático Baseado em PEG
+Implemente uma segunda versão do analisador utilizando uma gramática PEG (Parsing Expression
+Grammar):
+• Você deve usar a bibliotecatyped-peg (disponível no Hackage, versão >= 0.4), cujo uso é demonstrado
+nos exemplos da disciplina (PEG.Examples.Arith e PEG.Examples.Layout). A gramática é especificada
+via o quasi-quoterpegGrammar em posição de declaração, com diretivas obrigatórias e regras no formato
+ruleName :: Type <- body { action } . As diretivas disponíveis são:
+%name funName -- nome da função gerada
+%stream TypeName -- tipo do stream (String, Text, ...)
+%start ruleName -- regra inicial
+%param x :: T -- parâmetro extra da função gerada (opcional)
+O quasi-quoter gera automaticamente um GADT de chaves de não-terminais (um construtor por regra)
+e a função da gramática com o tipoGrammar stream EnvType resultType . As extensões de linguagem
+necessárias são DataKinds, GADTs, KindSignatures, QuasiQuotes e TemplateHaskell.
+• A gramática PEG deve cobrir exatamente a mesma linguagem definida pela GLC proposta.
+• O analisador deve produzir amesma ASTque o analisador descendente recursivo, de modo que as
+fases posteriores sejam independentes da estratégia de análise.
+• Em caso de erro, o analisador deve reportar a posição mais à direita em que o reconhecimento falhou.
+5. Analisador Sintático LALR
+Implemente um terceiro analisador utilizando o geradorHappy:
+• Adapte a GLC proposta para o formato do Happy, usando diretivas%left, %right e %nonassoc para
+declarar precedência e associatividade dos operadores diretamente na especificação, sem estratificar as
+produções de expressão.
+• Use os tokensINDENT e DEDENT do analisador léxico para delimitar blocos.
+• Resolva osconflitos shift/reduce e documente cada decisão no relatório.
+• O analisador deve produzir amesma ASTque os parsers anteriores.
+5
+--- PAGE 6 ---
+6. Interface de Linha de Comando
+O executável final deve aceitar as seguintes opções:
+mpyc [OPÇÃO] <arquivo.mpy>
+Opções:
+--lex Executa somente o analisador léxico e imprime a lista de tokens.
+--parse-rd Executa o analisador descendente recursivo e imprime a AST.
+--parse-peg Executa o analisador PEG e imprime a AST.
+--parse-lalr Executa o analisador LALR e imprime a AST.
+--help Exibe esta ajuda.
+Se nenhuma opção for fornecida, o comportamento padrão é--parse-rd.
+Exemplos de uso:
+$ mpyc --lex exemplos/fib.mpy
+$ mpyc --parse-rd exemplos/mdc.mpy
+$ mpyc --parse-peg exemplos/busca.mpy
+$ mpyc --parse-lalr exemplos/pilha.mpy
+7. Casos de Teste
+Seu analisador deve tratar corretamente ao menos os seguintes programas da especificação da linguagem:
+1. Máximo divisor comum iterativo (seção 9.1 da especificação).
+2. Fibonacci recursivo (seção 9.2).
+3. Busca linear em lista (seção 9.3).
+4. Ordenação por seleção (seção 9.4).
+5. Funções de alta ordem —map e filter (seção 9.8).
+6. Um programa com definição de classe e herança (seção 9.11).
+7. Uso de funções anônimas com closures (seção 9.15).
+Além dos casos válidos, seu analisador será testado contra osprogramas inválidosfornecidos na pasta
+exemplos/invalid/ (subpastas lexical/ e syntax/). Para cada arquivo.mpy inválido há um arquivo.err
+com a saída esperada emstderr. A implementação é aprovada no caso de teste quando produz emstderr
+exatamente o conteúdo do arquivo.err correspondente.
+Exemplos de erros léxicos cobertos:
+• Indentação inconsistente (nível de DEDENT não corresponde a nenhum nível da pilha).
+• Caractere inválido no código-fonte.
+• String não terminada antes do fim da linha.
+• Literal float malformado (dígito ausente após o ponto decimal).
+Exemplos de erros sintáticos cobertos:
+• Falta de: após condição deif ou assinatura dedef.
+• return escrito fora de uma função.
+• break fora de um laço.
+• Lista literal malformada (vírgula dupla).
+• elif sem if correspondente.
+8. Entregáveis
+1. Código-fonte do projeto, organizado em módulos separados para o léxico, o parser descendente recursivo
+e o parser PEG.
+2. Relatório (PDF utilizando o template LaTeX fornecido, máximo 6 páginas) contendo:
+• A GLC proposta para a linguagem MiniPython.
+6
+--- PAGE 7 ---
+• A gramática PEG proposta.
+• Decisões de projeto relevantes (estrutura da AST, tratamento deINDENT/DEDENT, tratamento de
+erros).
+• Dificuldades encontradas e como foram resolvidas.
+• Instruções de compilação e execução.
+3. Arquivo de testescom ao menos dez programas MiniPython (válidos e inválidos) e as saídas esperadas.
+4. Uso de IA generativa: você deverá listar todos os prompts utilizados, a resposta obtida e as eventuais
+modificações que se fizeram necessárias para a utilização da resposta no relatório.
+9. Observações
+• O trabalho deve ser implementado utilizando a linguagem Haskell.
+• O relatório deve ser escrito em LaTeX e entregue em formatoPDF.
+• O código entregue deve compilar sem produzirerros ou warnings de qualquer tipo.
+• A GLC e a PEG propostas devem ser apresentadas no relatório; elas não precisam estar no código, mas
+devem ser consistentes com a implementação.
+• Em caso de dúvida sobre o comportamento da linguagem, consulte a especificaçãominipython.md; em
+caso de omissão, adote o comportamento de Python 3.
+7
