@@ -1,4 +1,4 @@
---- PAGE 1 ---
+PAGE 1
 Trabalho Prático 1 — Análise Léxica e Sintática
 Trabalho Prático 1 — Análise Léxica e Sintática
 Disciplina: BCC328 — Construção de Compiladores I
@@ -38,7 +38,7 @@ O analisador deve ainda:
 Linhas em branco, linhas só com comentários e linhas dentro de parênteses ou colchetes abertos não
 geram esses tokens.
 1
---- PAGE 2 ---
+PAGE 2
 • Ignorar espaços em branco que não afetam a indentação.
 • Reportar, com linha e coluna, qualquer caractere inválido ou indentação inconsistente encontrados.
 • Produzir uma sequência de tokens no formato descrito na seção 2.2.
@@ -86,7 +86,7 @@ or TkOr
 pass TkPass
 return TkReturn
 2
---- PAGE 3 ---
+PAGE 3
 Lexema Construtor na saída
 self TkSelf
 str TkStrKw
@@ -137,7 +137,7 @@ return n
 return fib(n - 1) + fib(n - 2)
 A saída dempyc --lex fib.mpy deve ser:
 3
---- PAGE 4 ---
+PAGE 4
 1:1 TkDef
 1:5 TkIdent "fib"
 1:8 TkLParen
@@ -189,7 +189,7 @@ analisada.
 Data.Tree da biblioteca padrão. Para isso, implemente uma função toTree :: Program -> Tree
 String (ou variantes paraStmt e Expr) que converte cada nó da AST em umTree String , onde o
 4
---- PAGE 5 ---
+PAGE 5
 rótulo de cada nó é uma string descrevendo o construtor e seus campos atômicos, e os filhos são os
 sub-nós recursivos. A impressão final é obtida computStrLn (drawTree (toTree prog)) . Vocênão
 deve utilizar instâncias deShow geradas automaticamente pelo compilador Haskell para a impressão da
@@ -235,7 +235,7 @@ produções de expressão.
 • Resolva osconflitos shift/reduce e documente cada decisão no relatório.
 • O analisador deve produzir amesma ASTque os parsers anteriores.
 5
---- PAGE 6 ---
+PAGE 6
 6. Interface de Linha de Comando
 O executável final deve aceitar as seguintes opções:
 mpyc [OPÇÃO] <arquivo.mpy>
@@ -281,7 +281,7 @@ e o parser PEG.
 2. Relatório (PDF utilizando o template LaTeX fornecido, máximo 6 páginas) contendo:
 • A GLC proposta para a linguagem MiniPython.
 6
---- PAGE 7 ---
+PAGE 7
 • A gramática PEG proposta.
 • Decisões de projeto relevantes (estrutura da AST, tratamento deINDENT/DEDENT, tratamento de
 erros).
