@@ -47,9 +47,6 @@ category:           Language
 build-type:         Simple
 tested-with:        GHC ==9.6.6
 
--- Extra doc files to be distributed with the package, such as a CHANGELOG or a README.
-extra-doc-files:    CHANGELOG.md, README.md
-
 -- Extra source files to be distributed with the package, such as examples, or a tutorial module.
 -- extra-source-files:
 
@@ -61,8 +58,20 @@ library
     import:           warnings
 
     -- Modules exported by the library.
-    exposed-modules:  MyLib
-
+    exposed-modules:
+        MiniPython.AST
+        MiniPython.ASTTree
+        MiniPython.Context
+        MiniPython.Diagnostic
+        MiniPython.Lexer
+        MiniPython.ParserLALR
+        MiniPython.ParserPEG
+        MiniPython.ParserRD
+        MiniPython.ParserSupport
+        MiniPython.PEGInput
+        MiniPython.PEGTrace
+        MiniPython.Source
+        MiniPython.Token
     -- Modules included in this library but not exported.
     -- other-modules:
 
@@ -71,11 +80,11 @@ library
 
     -- Other library packages from which modules are imported.
     build-depends:
-        base ^>=4.18.2.1,
+        base >=4.17 && <5,
+        array >=0.5 && <0.6,
         containers >=0.6 && <0.8,
         megaparsec >=9.5 && <10,
         typed-peg >=0.4 && <0.5
-
     build-tool-depends: happy:happy >=2.0 && <3
 
     -- Directories containing source files.
@@ -99,7 +108,8 @@ executable mpyc
 
     -- Other library packages from which modules are imported.
     build-depends:
-        base ^>=4.18.2.1,
+        base >=4.17 && <5,
+        containers >=0.6 && <0.8,
         minipython
 
     -- Directories containing source files.
@@ -108,29 +118,3 @@ executable mpyc
     -- Base language which the package is written in.
     default-language: Haskell2010
 
-test-suite minipython-test
-    -- Import common warning flags.
-    import:           warnings
-
-    -- Base language which the package is written in.
-    default-language: Haskell2010
-
-    -- Modules included in this executable, other than Main.
-    -- other-modules:
-
-    -- LANGUAGE extensions used by modules in this package.
-    -- other-extensions:
-
-    -- The interface type and version of the test suite.
-    type:             exitcode-stdio-1.0
-
-    -- Directories containing source files.
-    hs-source-dirs:   test
-
-    -- The entrypoint to the test suite.
-    main-is:          Main.hs
-
-    -- Test dependencies.
-    build-depends:
-        base ^>=4.18.2.1,
-        minipython
