@@ -1,0 +1,324 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign t
+|  |  |
+|  |  `- EBool True
+|  |
+|  +- SAssign f
+|  |  |
+|  |  `- EBool False
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp And
+|  |           |
+|  |           +- EName t
+|  |           |
+|  |           `- EName t
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp And
+|  |           |
+|  |           +- EName t
+|  |           |
+|  |           `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp And
+|  |           |
+|  |           +- EName f
+|  |           |
+|  |           `- EName t
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp And
+|  |           |
+|  |           +- EName f
+|  |           |
+|  |           `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EName t
+|  |           |
+|  |           `- EName t
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EName t
+|  |           |
+|  |           `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EName f
+|  |           |
+|  |           `- EName t
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EName f
+|  |           |
+|  |           `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EUnary Not
+|  |           |
+|  |           `- EName t
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EUnary Not
+|  |           |
+|  |           `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EName t
+|  |           |
+|  |           `- EBinOp And
+|  |              |
+|  |              +- EName f
+|  |              |
+|  |              `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- EUnary Not
+|  |           |  |
+|  |           |  `- EName f
+|  |           |
+|  |           `- EBinOp And
+|  |              |
+|  |              +- EName f
+|  |              |
+|  |              `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EUnary Not
+|  |           |
+|  |           `- EBinOp Or
+|  |              |
+|  |              +- EName t
+|  |              |
+|  |              `- EName f
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EInt 5
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp And
+|  |           |
+|  |           +- ECompare
+|  |           |  |
+|  |           |  +- EName a
+|  |           |  |
+|  |           |  `- Comparison Greater
+|  |           |     |
+|  |           |     `- EInt 0
+|  |           |
+|  |           `- ECompare
+|  |              |
+|  |              +- EName a
+|  |              |
+|  |              `- Comparison Less
+|  |                 |
+|  |                 `- EInt 10
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Or
+|  |           |
+|  |           +- ECompare
+|  |           |  |
+|  |           |  +- EName b
+|  |           |  |
+|  |           |  `- Comparison Equal
+|  |           |     |
+|  |           |     `- EInt 0
+|  |           |
+|  |           `- ECompare
+|  |              |
+|  |              +- EName a
+|  |              |
+|  |              `- Comparison Equal
+|  |                 |
+|  |                 `- EInt 0
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- EUnary Not
+|              |
+|              `- ECompare
+|                 |
+|                 +- EName a
+|                 |
+|                 `- Comparison Equal
+|                    |
+|                    `- EName b
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

@@ -1,0 +1,244 @@
+Program
+|
++- Function busca_binaria
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter arr
+|  |  |  |
+|  |  |  `- TList
+|  |  |     |
+|  |  |     `- TInt
+|  |  |
+|  |  `- Parameter val
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SAssign esq
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SAssign dir
+|  |  |
+|  |  `- EBinOp Subtract
+|  |     |
+|  |     +- ECall
+|  |     |  |
+|  |     |  +- EName len
+|  |     |  |
+|  |     |  `- EName arr
+|  |     |
+|  |     `- EInt 1
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName esq
+|  |  |  |
+|  |  |  `- Comparison LessEqual
+|  |  |     |
+|  |  |     `- EName dir
+|  |  |
+|  |  +- SAssign meio
+|  |  |  |
+|  |  |  `- EBinOp FloorDivide
+|  |  |     |
+|  |  |     +- EBinOp Add
+|  |  |     |  |
+|  |  |     |  +- EName esq
+|  |  |     |  |
+|  |  |     |  `- EName dir
+|  |  |     |
+|  |  |     `- EInt 2
+|  |  |
+|  |  `- SIf
+|  |     |
+|  |     +- Branch
+|  |     |  |
+|  |     |  +- ECompare
+|  |     |  |  |
+|  |     |  |  +- EIndex
+|  |     |  |  |  |
+|  |     |  |  |  +- EName arr
+|  |     |  |  |  |
+|  |     |  |  |  `- EName meio
+|  |     |  |  |
+|  |     |  |  `- Comparison Equal
+|  |     |  |     |
+|  |     |  |     `- EName val
+|  |     |  |
+|  |     |  `- SReturn
+|  |     |     |
+|  |     |     `- EName meio
+|  |     |
+|  |     +- Branch
+|  |     |  |
+|  |     |  +- ECompare
+|  |     |  |  |
+|  |     |  |  +- EIndex
+|  |     |  |  |  |
+|  |     |  |  |  +- EName arr
+|  |     |  |  |  |
+|  |     |  |  |  `- EName meio
+|  |     |  |  |
+|  |     |  |  `- Comparison Less
+|  |     |  |     |
+|  |     |  |     `- EName val
+|  |     |  |
+|  |     |  `- SAssign esq
+|  |     |     |
+|  |     |     `- EBinOp Add
+|  |     |        |
+|  |     |        +- EName meio
+|  |     |        |
+|  |     |        `- EInt 1
+|  |     |
+|  |     `- Else
+|  |        |
+|  |        `- SAssign dir
+|  |           |
+|  |           `- EBinOp Subtract
+|  |              |
+|  |              +- EName meio
+|  |              |
+|  |              `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EUnary Negative
+|        |
+|        `- EInt 1
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign arr
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EInt 1
+|  |     |
+|  |     +- EInt 3
+|  |     |
+|  |     +- EInt 5
+|  |     |
+|  |     +- EInt 7
+|  |     |
+|  |     +- EInt 9
+|  |     |
+|  |     +- EInt 11
+|  |     |
+|  |     +- EInt 13
+|  |     |
+|  |     +- EInt 15
+|  |     |
+|  |     +- EInt 17
+|  |     |
+|  |     `- EInt 19
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName busca_binaria
+|  |           |
+|  |           +- EName arr
+|  |           |
+|  |           `- EInt 7
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName busca_binaria
+|  |           |
+|  |           +- EName arr
+|  |           |
+|  |           `- EInt 1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName busca_binaria
+|  |           |
+|  |           +- EName arr
+|  |           |
+|  |           `- EInt 19
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName busca_binaria
+|  |           |
+|  |           +- EName arr
+|  |           |
+|  |           `- EInt 4
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName busca_binaria
+|              |
+|              +- EName arr
+|              |
+|              `- EInt 20
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

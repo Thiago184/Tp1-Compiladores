@@ -1,0 +1,580 @@
+Program
+|
++- Function dobro
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName x
+|        |
+|        `- EInt 2
+|
++- Function quadrado
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName x
+|        |
+|        `- EName x
+|
++- Function negativo
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EUnary Negative
+|        |
+|        `- EName x
+|
++- Function positivo
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TBool
+|  |
+|  `- SReturn
+|     |
+|     `- ECompare
+|        |
+|        +- EName x
+|        |
+|        `- Comparison Greater
+|           |
+|           `- EInt 0
+|
++- Function par
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TBool
+|  |
+|  `- SReturn
+|     |
+|     `- ECompare
+|        |
+|        +- EBinOp Modulo
+|        |  |
+|        |  +- EName x
+|        |  |
+|        |  `- EInt 2
+|        |
+|        `- Comparison Equal
+|           |
+|           `- EInt 0
+|
++- Function map
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter f
+|  |  |  |
+|  |  |  `- TFunction
+|  |  |     |
+|  |  |     +- Arguments
+|  |  |     |  |
+|  |  |     |  `- TInt
+|  |  |     |
+|  |  |     `- Result
+|  |  |        |
+|  |  |        `- TInt
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TList
+|  |     |
+|  |     `- TInt
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EList
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName append
+|  |        |
+|  |        +- EName resultado
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName f
+|  |           |
+|  |           `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName resultado
+|
++- Function filter
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter pred
+|  |  |  |
+|  |  |  `- TFunction
+|  |  |     |
+|  |  |     +- Arguments
+|  |  |     |  |
+|  |  |     |  `- TInt
+|  |  |     |
+|  |  |     `- Result
+|  |  |        |
+|  |  |        `- TBool
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TList
+|  |     |
+|  |     `- TInt
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EList
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SIf
+|  |     |
+|  |     `- Branch
+|  |        |
+|  |        +- ECall
+|  |        |  |
+|  |        |  +- EName pred
+|  |        |  |
+|  |        |  `- EName x
+|  |        |
+|  |        `- SExpr
+|  |           |
+|  |           `- ECall
+|  |              |
+|  |              +- EName append
+|  |              |
+|  |              +- EName resultado
+|  |              |
+|  |              `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName resultado
+|
++- Function fold
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter f
+|  |  |  |
+|  |  |  `- TFunction
+|  |  |     |
+|  |  |     +- Arguments
+|  |  |     |  |
+|  |  |     |  +- TInt
+|  |  |     |  |
+|  |  |     |  `- TInt
+|  |  |     |
+|  |  |     `- Result
+|  |  |        |
+|  |  |        `- TInt
+|  |  |
+|  |  +- Parameter xs
+|  |  |  |
+|  |  |  `- TList
+|  |  |     |
+|  |  |     `- TInt
+|  |  |
+|  |  `- Parameter acc
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SAssign acc
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName f
+|  |        |
+|  |        +- EName acc
+|  |        |
+|  |        `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName acc
+|
++- Function soma_dois
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- EName a
+|        |
+|        `- EName b
+|
++- Function produto_dois
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName a
+|        |
+|        `- EName b
+|
++- Function aplica_duas_vezes
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter f
+|  |  |  |
+|  |  |  `- TFunction
+|  |  |     |
+|  |  |     +- Arguments
+|  |  |     |  |
+|  |  |     |  `- TInt
+|  |  |     |
+|  |  |     `- Result
+|  |  |        |
+|  |  |        `- TInt
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- ECall
+|        |
+|        +- EName f
+|        |
+|        `- ECall
+|           |
+|           +- EName f
+|           |
+|           `- EName x
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign nums
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EInt 1
+|  |     |
+|  |     +- EInt 2
+|  |     |
+|  |     +- EInt 3
+|  |     |
+|  |     +- EInt 4
+|  |     |
+|  |     +- EInt 5
+|  |     |
+|  |     +- EInt 6
+|  |     |
+|  |     +- EInt 7
+|  |     |
+|  |     `- EInt 8
+|  |
+|  +- SAssign dobrados
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName map
+|  |     |
+|  |     +- EName dobro
+|  |     |
+|  |     `- EName nums
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName dobrados
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName x
+|  |
+|  +- SAssign quadrados
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName map
+|  |     |
+|  |     +- EName quadrado
+|  |     |
+|  |     `- EName nums
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName quadrados
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName x
+|  |
+|  +- SAssign pares
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName filter
+|  |     |
+|  |     +- EName par
+|  |     |
+|  |     `- EName nums
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName pares
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName x
+|  |
+|  +- SAssign negativos
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName map
+|  |     |
+|  |     +- EName negativo
+|  |     |
+|  |     `- EName nums
+|  |
+|  +- SAssign pos
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName filter
+|  |     |
+|  |     +- EName positivo
+|  |     |
+|  |     `- EName negativos
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName pos
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName fold
+|  |           |
+|  |           +- EName soma_dois
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName fold
+|  |           |
+|  |           +- EName produto_dois
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName aplica_duas_vezes
+|  |           |
+|  |           +- EName dobro
+|  |           |
+|  |           `- EInt 3
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName aplica_duas_vezes
+|              |
+|              +- EName quadrado
+|              |
+|              `- EInt 2
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

@@ -1,0 +1,468 @@
+Program
+|
++- Function inverte
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TList
+|  |     |
+|  |     `- TInt
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EList
+|  |
+|  +- SAssign i
+|  |  |
+|  |  `- EBinOp Subtract
+|  |     |
+|  |     +- ECall
+|  |     |  |
+|  |     |  +- EName len
+|  |     |  |
+|  |     |  `- EName xs
+|  |     |
+|  |     `- EInt 1
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName i
+|  |  |  |
+|  |  |  `- Comparison GreaterEqual
+|  |  |     |
+|  |  |     `- EInt 0
+|  |  |
+|  |  +- SExpr
+|  |  |  |
+|  |  |  `- ECall
+|  |  |     |
+|  |  |     +- EName append
+|  |  |     |
+|  |  |     +- EName resultado
+|  |  |     |
+|  |  |     `- EIndex
+|  |  |        |
+|  |  |        +- EName xs
+|  |  |        |
+|  |  |        `- EName i
+|  |  |
+|  |  `- SAugAssign Subtract
+|  |     |
+|  |     +- TargetName i
+|  |     |
+|  |     `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EName resultado
+|
++- Function copia
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TList
+|  |     |
+|  |     `- TInt
+|  |
+|  +- SAssign copia_local
+|  |  |
+|  |  `- EList
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName append
+|  |        |
+|  |        +- EName copia_local
+|  |        |
+|  |        `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName copia_local
+|
++- Function contem
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter xs
+|  |  |  |
+|  |  |  `- TList
+|  |  |     |
+|  |  |     `- TInt
+|  |  |
+|  |  `- Parameter val
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TBool
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SIf
+|  |     |
+|  |     `- Branch
+|  |        |
+|  |        +- ECompare
+|  |        |  |
+|  |        |  +- EName x
+|  |        |  |
+|  |        |  `- Comparison Equal
+|  |        |     |
+|  |        |     `- EName val
+|  |        |
+|  |        `- SReturn
+|  |           |
+|  |           `- EBool True
+|  |
+|  `- SReturn
+|     |
+|     `- EBool False
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign xs
+|  |  |
+|  |  `- EList
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName append
+|  |     |
+|  |     +- EName xs
+|  |     |
+|  |     `- EInt 1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName append
+|  |     |
+|  |     +- EName xs
+|  |     |
+|  |     `- EInt 2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName append
+|  |     |
+|  |     +- EName xs
+|  |     |
+|  |     `- EInt 3
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName xs
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName xs
+|  |           |
+|  |           `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName xs
+|  |           |
+|  |           `- EInt 2
+|  |
+|  +- SAssign
+|  |  |
+|  |  +- TargetIndex
+|  |  |  |
+|  |  |  +- EName xs
+|  |  |  |
+|  |  |  `- EInt 1
+|  |  |
+|  |  `- EInt 99
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName xs
+|  |           |
+|  |           `- EInt 1
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName x
+|  |
+|  +- SAssign ys
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EInt 5
+|  |     |
+|  |     +- EInt 4
+|  |     |
+|  |     +- EInt 3
+|  |     |
+|  |     +- EInt 2
+|  |     |
+|  |     `- EInt 1
+|  |
+|  +- SAssign inv
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName inverte
+|  |     |
+|  |     `- EName ys
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName inv
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName x
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EInt 10
+|  |     |
+|  |     +- EInt 20
+|  |     |
+|  |     `- EInt 30
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName copia
+|  |     |
+|  |     `- EName a
+|  |
+|  +- SAssign
+|  |  |
+|  |  +- TargetIndex
+|  |  |  |
+|  |  |  +- EName b
+|  |  |  |
+|  |  |  `- EInt 0
+|  |  |
+|  |  `- EInt 99
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName b
+|  |           |
+|  |           `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName contem
+|  |           |
+|  |           +- EName ys
+|  |           |
+|  |           `- EInt 3
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName contem
+|  |           |
+|  |           +- EName ys
+|  |           |
+|  |           `- EInt 9
+|  |
+|  +- SAssign mat
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EList
+|  |     |  |
+|  |     |  +- EInt 1
+|  |     |  |
+|  |     |  +- EInt 2
+|  |     |  |
+|  |     |  `- EInt 3
+|  |     |
+|  |     +- EList
+|  |     |  |
+|  |     |  +- EInt 4
+|  |     |  |
+|  |     |  +- EInt 5
+|  |     |  |
+|  |     |  `- EInt 6
+|  |     |
+|  |     `- EList
+|  |        |
+|  |        +- EInt 7
+|  |        |
+|  |        +- EInt 8
+|  |        |
+|  |        `- EInt 9
+|  |
+|  `- SFor linha
+|     |
+|     +- EName mat
+|     |
+|     `- SFor elem
+|        |
+|        +- EName linha
+|        |
+|        `- SExpr
+|           |
+|           `- ECall
+|              |
+|              +- EName print
+|              |
+|              `- ECall
+|                 |
+|                 +- EConversion str
+|                 |
+|                 `- EName elem
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

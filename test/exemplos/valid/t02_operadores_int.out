@@ -1,0 +1,338 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EInt 17
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EInt 5
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Add
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Subtract
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Multiply
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp FloorDivide
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Modulo
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Divide
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Power
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Equal
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison NotEqual
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Less
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison LessEqual
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Greater
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison GreaterEqual
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SAssign c
+|  |  |
+|  |  `- EInt 10
+|  |
+|  +- SAugAssign Add
+|  |  |
+|  |  +- TargetName c
+|  |  |
+|  |  `- EInt 3
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName c
+|  |
+|  +- SAugAssign Subtract
+|  |  |
+|  |  +- TargetName c
+|  |  |
+|  |  `- EInt 1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName c
+|  |
+|  +- SAugAssign Multiply
+|  |  |
+|  |  +- TargetName c
+|  |  |
+|  |  `- EInt 2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName c
+|  |
+|  +- SAugAssign FloorDivide
+|  |  |
+|  |  +- TargetName c
+|  |  |
+|  |  `- EInt 4
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName c
+|  |
+|  +- SAugAssign Modulo
+|  |  |
+|  |  +- TargetName c
+|  |  |
+|  |  `- EInt 3
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- EName c
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

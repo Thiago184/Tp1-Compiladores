@@ -1,0 +1,196 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EInt 42
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EUnary Negative
+|  |     |
+|  |     `- EInt 7
+|  |
+|  +- SAssign c
+|  |  |
+|  |  `- EInt 1000000
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName a
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName c
+|  |
+|  +- SAssign x
+|  |  |
+|  |  `- EFloat 3.14
+|  |
+|  +- SAssign y
+|  |  |
+|  |  `- EUnary Negative
+|  |     |
+|  |     `- EFloat 0.5
+|  |
+|  +- SAssign z
+|  |  |
+|  |  `- EFloat 1.0e10
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName x
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName y
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName z
+|  |
+|  +- SAssign p
+|  |  |
+|  |  `- EBool True
+|  |
+|  +- SAssign q
+|  |  |
+|  |  `- EBool False
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName p
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName q
+|  |
+|  +- SAssign s1
+|  |  |
+|  |  `- EString "ola mundo"
+|  |
+|  +- SAssign s2
+|  |  |
+|  |  `- EString ""
+|  |
+|  +- SAssign s3
+|  |  |
+|  |  `- EString "com\nnova linha"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EName s1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EName s2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EName s3
+|  |
+|  +- SAssign n
+|  |  |
+|  |  `- EBool True
+|  |
+|  `- SIf
+|     |
+|     `- Branch
+|        |
+|        +- EName n
+|        |
+|        `- SPass
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

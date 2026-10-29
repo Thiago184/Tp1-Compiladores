@@ -1,0 +1,330 @@
+Program
+|
++- Function conta_primos_em_intervalo
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter inicio
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter fim
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SAssign count
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SFor n
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EName inicio
+|  |  |  |
+|  |  |  `- EBinOp Add
+|  |  |     |
+|  |  |     +- EName fim
+|  |  |     |
+|  |  |     `- EInt 1
+|  |  |
+|  |  +- SIf
+|  |  |  |
+|  |  |  `- Branch
+|  |  |     |
+|  |  |     +- ECompare
+|  |  |     |  |
+|  |  |     |  +- EName n
+|  |  |     |  |
+|  |  |     |  `- Comparison Less
+|  |  |     |     |
+|  |  |     |     `- EInt 2
+|  |  |     |
+|  |  |     `- SContinue
+|  |  |
+|  |  +- SAssign eh_primo
+|  |  |  |
+|  |  |  `- EBool True
+|  |  |
+|  |  +- SAssign i
+|  |  |  |
+|  |  |  `- EInt 2
+|  |  |
+|  |  +- SWhile
+|  |  |  |
+|  |  |  +- ECompare
+|  |  |  |  |
+|  |  |  |  +- EBinOp Multiply
+|  |  |  |  |  |
+|  |  |  |  |  +- EName i
+|  |  |  |  |  |
+|  |  |  |  |  `- EName i
+|  |  |  |  |
+|  |  |  |  `- Comparison LessEqual
+|  |  |  |     |
+|  |  |  |     `- EName n
+|  |  |  |
+|  |  |  +- SIf
+|  |  |  |  |
+|  |  |  |  `- Branch
+|  |  |  |     |
+|  |  |  |     +- ECompare
+|  |  |  |     |  |
+|  |  |  |     |  +- EBinOp Modulo
+|  |  |  |     |  |  |
+|  |  |  |     |  |  +- EName n
+|  |  |  |     |  |  |
+|  |  |  |     |  |  `- EName i
+|  |  |  |     |  |
+|  |  |  |     |  `- Comparison Equal
+|  |  |  |     |     |
+|  |  |  |     |     `- EInt 0
+|  |  |  |     |
+|  |  |  |     +- SAssign eh_primo
+|  |  |  |     |  |
+|  |  |  |     |  `- EBool False
+|  |  |  |     |
+|  |  |  |     `- SBreak
+|  |  |  |
+|  |  |  `- SAugAssign Add
+|  |  |     |
+|  |  |     +- TargetName i
+|  |  |     |
+|  |  |     `- EInt 1
+|  |  |
+|  |  `- SIf
+|  |     |
+|  |     `- Branch
+|  |        |
+|  |        +- EName eh_primo
+|  |        |
+|  |        `- SAugAssign Add
+|  |           |
+|  |           +- TargetName count
+|  |           |
+|  |           `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EName count
+|
++- Function triangulo
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  `- SFor i
+|     |
+|     +- ECall
+|     |  |
+|     |  +- EName range
+|     |  |
+|     |  +- EInt 1
+|     |  |
+|     |  `- EBinOp Add
+|     |     |
+|     |     +- EName n
+|     |     |
+|     |     `- EInt 1
+|     |
+|     +- SAssign linha
+|     |  |
+|     |  `- EString ""
+|     |
+|     +- SFor j
+|     |  |
+|     |  +- ECall
+|     |  |  |
+|     |  |  +- EName range
+|     |  |  |
+|     |  |  `- EName i
+|     |  |
+|     |  +- SIf
+|     |  |  |
+|     |  |  `- Branch
+|     |  |     |
+|     |  |     +- ECompare
+|     |  |     |  |
+|     |  |     |  +- EName j
+|     |  |     |  |
+|     |  |     |  `- Comparison Greater
+|     |  |     |     |
+|     |  |     |     `- EInt 0
+|     |  |     |
+|     |  |     `- SAssign linha
+|     |  |        |
+|     |  |        `- EBinOp Add
+|     |  |           |
+|     |  |           +- EName linha
+|     |  |           |
+|     |  |           `- EString " "
+|     |  |
+|     |  `- SAssign linha
+|     |     |
+|     |     `- EBinOp Add
+|     |        |
+|     |        +- EName linha
+|     |        |
+|     |        `- ECall
+|     |           |
+|     |           +- EConversion str
+|     |           |
+|     |           `- EName i
+|     |
+|     `- SExpr
+|        |
+|        `- ECall
+|           |
+|           +- EName print
+|           |
+|           `- EName linha
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EList
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EInt 1
+|  |  |  |
+|  |  |  `- EInt 4
+|  |  |
+|  |  `- SFor j
+|  |     |
+|  |     +- ECall
+|  |     |  |
+|  |     |  +- EName range
+|  |     |  |
+|  |     |  +- EInt 1
+|  |     |  |
+|  |     |  `- EInt 4
+|  |     |
+|  |     +- SAssign soma
+|  |     |  |
+|  |     |  `- EInt 0
+|  |     |
+|  |     +- SAssign k
+|  |     |  |
+|  |     |  `- EInt 0
+|  |     |
+|  |     +- SWhile
+|  |     |  |
+|  |     |  +- ECompare
+|  |     |  |  |
+|  |     |  |  +- EName k
+|  |     |  |  |
+|  |     |  |  `- Comparison Less
+|  |     |  |     |
+|  |     |  |     `- EName i
+|  |     |  |
+|  |     |  +- SIf
+|  |     |  |  |
+|  |     |  |  `- Branch
+|  |     |  |     |
+|  |     |  |     +- ECompare
+|  |     |  |     |  |
+|  |     |  |     |  +- EBinOp Modulo
+|  |     |  |     |  |  |
+|  |     |  |     |  |  +- EName k
+|  |     |  |     |  |  |
+|  |     |  |     |  |  `- EInt 2
+|  |     |  |     |  |
+|  |     |  |     |  `- Comparison Equal
+|  |     |  |     |     |
+|  |     |  |     |     `- EInt 0
+|  |     |  |     |
+|  |     |  |     `- SAugAssign Add
+|  |     |  |        |
+|  |     |  |        +- TargetName soma
+|  |     |  |        |
+|  |     |  |        `- EName j
+|  |     |  |
+|  |     |  `- SAugAssign Add
+|  |     |     |
+|  |     |     +- TargetName k
+|  |     |     |
+|  |     |     `- EInt 1
+|  |     |
+|  |     `- SExpr
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName append
+|  |           |
+|  |           +- EName resultado
+|  |           |
+|  |           `- EName soma
+|  |
+|  +- SFor r
+|  |  |
+|  |  +- EName resultado
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName r
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName conta_primos_em_intervalo
+|  |           |
+|  |           +- EInt 1
+|  |           |
+|  |           `- EInt 50
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName triangulo
+|        |
+|        `- EInt 5
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

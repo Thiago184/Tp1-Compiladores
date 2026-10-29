@@ -1,0 +1,348 @@
+Program
+|
++- Function fatorial
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName n
+|  |     |  |
+|  |     |  `- Comparison LessEqual
+|  |     |     |
+|  |     |     `- EInt 1
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName n
+|        |
+|        `- ECall
+|           |
+|           +- EName fatorial
+|           |
+|           `- EBinOp Subtract
+|              |
+|              +- EName n
+|              |
+|              `- EInt 1
+|
++- Function fib
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName n
+|  |     |  |
+|  |     |  `- Comparison LessEqual
+|  |     |     |
+|  |     |     `- EInt 1
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EName n
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- ECall
+|        |  |
+|        |  +- EName fib
+|        |  |
+|        |  `- EBinOp Subtract
+|        |     |
+|        |     +- EName n
+|        |     |
+|        |     `- EInt 1
+|        |
+|        `- ECall
+|           |
+|           +- EName fib
+|           |
+|           `- EBinOp Subtract
+|              |
+|              +- EName n
+|              |
+|              `- EInt 2
+|
++- Function potencia
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter base
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter exp
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName exp
+|  |     |  |
+|  |     |  `- Comparison Equal
+|  |     |     |
+|  |     |     `- EInt 0
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EInt 1
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EBinOp Modulo
+|  |     |  |  |
+|  |     |  |  +- EName exp
+|  |     |  |  |
+|  |     |  |  `- EInt 2
+|  |     |  |
+|  |     |  `- Comparison Equal
+|  |     |     |
+|  |     |     `- EInt 0
+|  |     |
+|  |     +- SAssign metade
+|  |     |  |
+|  |     |  `- ECall
+|  |     |     |
+|  |     |     +- EName potencia
+|  |     |     |
+|  |     |     +- EName base
+|  |     |     |
+|  |     |     `- EBinOp FloorDivide
+|  |     |        |
+|  |     |        +- EName exp
+|  |     |        |
+|  |     |        `- EInt 2
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EBinOp Multiply
+|  |           |
+|  |           +- EName metade
+|  |           |
+|  |           `- EName metade
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName base
+|        |
+|        `- ECall
+|           |
+|           +- EName potencia
+|           |
+|           +- EName base
+|           |
+|           `- EBinOp Subtract
+|              |
+|              +- EName exp
+|              |
+|              `- EInt 1
+|
++- Function soma_digitos
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName n
+|  |     |  |
+|  |     |  `- Comparison Less
+|  |     |     |
+|  |     |     `- EInt 10
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EName n
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- EBinOp Modulo
+|        |  |
+|        |  +- EName n
+|        |  |
+|        |  `- EInt 10
+|        |
+|        `- ECall
+|           |
+|           +- EName soma_digitos
+|           |
+|           `- EBinOp FloorDivide
+|              |
+|              +- EName n
+|              |
+|              `- EInt 10
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  `- EInt 11
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- ECall
+|  |              |
+|  |              +- EName fatorial
+|  |              |
+|  |              `- EName i
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  `- EInt 11
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- ECall
+|  |              |
+|  |              +- EName fib
+|  |              |
+|  |              `- EName i
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName potencia
+|  |           |
+|  |           +- EInt 2
+|  |           |
+|  |           `- EInt 10
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName potencia
+|  |           |
+|  |           +- EInt 3
+|  |           |
+|  |           `- EInt 5
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName soma_digitos
+|              |
+|              `- EInt 12345
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

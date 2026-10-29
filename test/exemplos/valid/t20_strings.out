@@ -1,0 +1,284 @@
+Program
+|
++- Function repete
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter s
+|  |  |  |
+|  |  |  `- TStr
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TStr
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EString ""
+|  |
+|  +- SAssign i
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName i
+|  |  |  |
+|  |  |  `- Comparison Less
+|  |  |     |
+|  |  |     `- EName n
+|  |  |
+|  |  +- SAssign resultado
+|  |  |  |
+|  |  |  `- EBinOp Add
+|  |  |     |
+|  |  |     +- EName resultado
+|  |  |     |
+|  |  |     `- EName s
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName i
+|  |     |
+|  |     `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EName resultado
+|
++- Function conta_char
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter s
+|  |  |  |
+|  |  |  `- TStr
+|  |  |
+|  |  `- Parameter c
+|  |     |
+|  |     `- TStr
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SAssign n
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SAssign i
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName i
+|  |  |  |
+|  |  |  `- Comparison Less
+|  |  |     |
+|  |  |     `- ECall
+|  |  |        |
+|  |  |        +- EName len
+|  |  |        |
+|  |  |        `- EName s
+|  |  |
+|  |  +- SIf
+|  |  |  |
+|  |  |  `- Branch
+|  |  |     |
+|  |  |     +- ECompare
+|  |  |     |  |
+|  |  |     |  +- EIndex
+|  |  |     |  |  |
+|  |  |     |  |  +- EName s
+|  |  |     |  |  |
+|  |  |     |  |  `- EName i
+|  |  |     |  |
+|  |  |     |  `- Comparison Equal
+|  |  |     |     |
+|  |  |     |     `- EName c
+|  |  |     |
+|  |  |     `- SAugAssign Add
+|  |  |        |
+|  |  |        +- TargetName n
+|  |  |        |
+|  |  |        `- EInt 1
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName i
+|  |     |
+|  |     `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EName n
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign s1
+|  |  |
+|  |  `- EString "ola"
+|  |
+|  +- SAssign s2
+|  |  |
+|  |  `- EString " mundo"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EBinOp Add
+|  |        |
+|  |        +- EName s1
+|  |        |
+|  |        `- EName s2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName s1
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName s2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName repete
+|  |        |
+|  |        +- EString "ab"
+|  |        |
+|  |        `- EInt 4
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName conta_char
+|  |           |
+|  |           +- EString "mississippi"
+|  |           |
+|  |           `- EString "s"
+|  |
+|  +- SAssign vazia
+|  |  |
+|  |  `- EString ""
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName vazia
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- ECall
+|  |           |  |
+|  |           |  +- EName len
+|  |           |  |
+|  |           |  `- EName vazia
+|  |           |
+|  |           `- Comparison Equal
+|  |              |
+|  |              `- EInt 0
+|  |
+|  +- SAssign num
+|  |  |
+|  |  `- EInt 2025
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- EBinOp Add
+|           |
+|           +- EString "ano: "
+|           |
+|           `- ECall
+|              |
+|              +- EConversion str
+|              |
+|              `- EName num
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

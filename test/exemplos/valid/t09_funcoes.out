@@ -1,0 +1,430 @@
+Program
+|
++- Function soma
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- EName a
+|        |
+|        `- EName b
+|
++- Function produto
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Multiply
+|        |
+|        +- EName a
+|        |
+|        `- EName b
+|
++- Function max2
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName a
+|  |     |  |
+|  |     |  `- Comparison GreaterEqual
+|  |     |     |
+|  |     |     `- EName b
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EName a
+|  |
+|  `- SReturn
+|     |
+|     `- EName b
+|
++- Function max3
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  +- Parameter b
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter c
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  `- SReturn
+|     |
+|     `- ECall
+|        |
+|        +- EName max2
+|        |
+|        +- EName a
+|        |
+|        `- ECall
+|           |
+|           +- EName max2
+|           |
+|           +- EName b
+|           |
+|           `- EName c
+|
++- Function abs_val
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName x
+|  |     |  |
+|  |     |  `- Comparison Less
+|  |     |     |
+|  |     |     `- EInt 0
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EUnary Negative
+|  |           |
+|  |           `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName x
+|
++- Function saudacao
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter nome
+|  |     |
+|  |     `- TStr
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TStr
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- EBinOp Add
+|        |  |
+|        |  +- EString "Ola, "
+|        |  |
+|        |  `- EName nome
+|        |
+|        `- EString "!"
+|
++- Function eh_par
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TBool
+|  |
+|  `- SReturn
+|     |
+|     `- ECompare
+|        |
+|        +- EBinOp Modulo
+|        |  |
+|        |  +- EName n
+|        |  |
+|        |  `- EInt 2
+|        |
+|        `- Comparison Equal
+|           |
+|           `- EInt 0
+|
++- Function sem_retorno
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter msg
+|  |     |
+|  |     `- TStr
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- EName msg
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName soma
+|  |           |
+|  |           +- EInt 3
+|  |           |
+|  |           `- EInt 4
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName produto
+|  |           |
+|  |           +- EInt 6
+|  |           |
+|  |           `- EInt 7
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName max2
+|  |           |
+|  |           +- EInt 10
+|  |           |
+|  |           `- EInt 20
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName max3
+|  |           |
+|  |           +- EInt 5
+|  |           |
+|  |           +- EInt 15
+|  |           |
+|  |           `- EInt 8
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName abs_val
+|  |           |
+|  |           `- EUnary Negative
+|  |              |
+|  |              `- EInt 9
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName abs_val
+|  |           |
+|  |           `- EInt 9
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName saudacao
+|  |        |
+|  |        `- EString "MiniPython"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName eh_par
+|  |           |
+|  |           `- EInt 4
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName eh_par
+|  |           |
+|  |           `- EInt 7
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName sem_retorno
+|  |     |
+|  |     `- EString "chamada sem retorno"
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName soma
+|              |
+|              +- ECall
+|              |  |
+|              |  +- EName produto
+|              |  |
+|              |  +- EInt 2
+|              |  |
+|              |  `- EInt 3
+|              |
+|              `- ECall
+|                 |
+|                 +- EName abs_val
+|                 |
+|                 `- EUnary Negative
+|                    |
+|                    `- EInt 4
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

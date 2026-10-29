@@ -1,0 +1,200 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  `- EInt 5
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName i
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EInt 3
+|  |  |  |
+|  |  |  `- EInt 8
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName i
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EInt 0
+|  |  |  |
+|  |  |  +- EInt 10
+|  |  |  |
+|  |  |  `- EInt 2
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName i
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EInt 5
+|  |  |  |
+|  |  |  +- EInt 0
+|  |  |  |
+|  |  |  `- EUnary Negative
+|  |  |     |
+|  |  |     `- EInt 1
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName i
+|  |
+|  +- SAssign soma
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  +- EInt 1
+|  |  |  |
+|  |  |  `- EInt 101
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName soma
+|  |     |
+|  |     `- EName i
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName soma
+|  |
+|  `- SFor i
+|     |
+|     +- ECall
+|     |  |
+|     |  +- EName range
+|     |  |
+|     |  +- EInt 1
+|     |  |
+|     |  `- EInt 4
+|     |
+|     `- SFor j
+|        |
+|        +- ECall
+|        |  |
+|        |  +- EName range
+|        |  |
+|        |  +- EInt 1
+|        |  |
+|        |  `- EInt 4
+|        |
+|        `- SExpr
+|           |
+|           `- ECall
+|              |
+|              +- EName print
+|              |
+|              `- EBinOp Add
+|                 |
+|                 +- EBinOp Add
+|                 |  |
+|                 |  +- EBinOp Add
+|                 |  |  |
+|                 |  |  +- EBinOp Add
+|                 |  |  |  |
+|                 |  |  |  +- ECall
+|                 |  |  |  |  |
+|                 |  |  |  |  +- EConversion str
+|                 |  |  |  |  |
+|                 |  |  |  |  `- EName i
+|                 |  |  |  |
+|                 |  |  |  `- EString "x"
+|                 |  |  |
+|                 |  |  `- ECall
+|                 |  |     |
+|                 |  |     +- EConversion str
+|                 |  |     |
+|                 |  |     `- EName j
+|                 |  |
+|                 |  `- EString "="
+|                 |
+|                 `- ECall
+|                    |
+|                    +- EConversion str
+|                    |
+|                    `- EBinOp Multiply
+|                       |
+|                       +- EName i
+|                       |
+|                       `- EName j
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

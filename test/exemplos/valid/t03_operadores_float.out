@@ -1,0 +1,254 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EFloat 7.5
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EFloat 2.5
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Add
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Subtract
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Multiply
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Divide
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Greater
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Equal
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison Less
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison GreaterEqual
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECompare
+|  |           |
+|  |           +- EName a
+|  |           |
+|  |           `- Comparison NotEqual
+|  |              |
+|  |              `- EName b
+|  |
+|  +- SAssign r
+|  |  |
+|  |  `- EBinOp Power
+|  |     |
+|  |     +- EFloat 2.0
+|  |     |
+|  |     `- EFloat 10.0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName r
+|  |
+|  +- SAssign n
+|  |  |
+|  |  `- EInt 5
+|  |
+|  +- SAssign f
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion float
+|  |     |
+|  |     `- EName n
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName f
+|  |
+|  +- SAssign pi
+|  |  |
+|  |  `- EFloat 3.14159
+|  |
+|  +- SAssign raio
+|  |  |
+|  |  `- EFloat 4.0
+|  |
+|  +- SAssign area
+|  |  |
+|  |  `- EBinOp Multiply
+|  |     |
+|  |     +- EBinOp Multiply
+|  |     |  |
+|  |     |  +- EName pi
+|  |     |  |
+|  |     |  `- EName raio
+|  |     |
+|  |     `- EName raio
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- EName area
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

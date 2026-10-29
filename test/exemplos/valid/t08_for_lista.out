@@ -1,0 +1,294 @@
+Program
+|
++- Function soma_lista
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SAssign s
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName s
+|  |     |
+|  |     `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EName s
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign nums
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EInt 10
+|  |     |
+|  |     +- EInt 20
+|  |     |
+|  |     +- EInt 30
+|  |     |
+|  |     +- EInt 40
+|  |     |
+|  |     `- EInt 50
+|  |
+|  +- SFor n
+|  |  |
+|  |  +- EName nums
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- EName n
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName nums
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 4
+|  |
+|  +- SAssign
+|  |  |
+|  |  +- TargetIndex
+|  |  |  |
+|  |  |  +- EName nums
+|  |  |  |
+|  |  |  `- EInt 2
+|  |  |
+|  |  `- EInt 99
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 2
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName append
+|  |     |
+|  |     +- EName nums
+|  |     |
+|  |     `- EInt 60
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName len
+|  |           |
+|  |           `- EName nums
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EIndex
+|  |           |
+|  |           +- EName nums
+|  |           |
+|  |           `- EInt 5
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName soma_lista
+|  |           |
+|  |           `- EName nums
+|  |
+|  +- SAssign fs
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EFloat 1.1
+|  |     |
+|  |     +- EFloat 2.2
+|  |     |
+|  |     `- EFloat 3.3
+|  |
+|  +- SAssign total
+|  |  |
+|  |  `- EFloat 0.0
+|  |
+|  +- SFor f
+|  |  |
+|  |  +- EName fs
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName total
+|  |     |
+|  |     `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName total
+|  |
+|  +- SAssign palavras
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EString "ola"
+|  |     |
+|  |     +- EString "mundo"
+|  |     |
+|  |     `- EString "python"
+|  |
+|  +- SFor p
+|  |  |
+|  |  +- EName palavras
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- EName p
+|  |
+|  +- SAssign flags
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EBool True
+|  |     |
+|  |     +- EBool False
+|  |     |
+|  |     `- EBool True
+|  |
+|  `- SFor b
+|     |
+|     +- EName flags
+|     |
+|     `- SExpr
+|        |
+|        `- ECall
+|           |
+|           +- EName print
+|           |
+|           `- ECall
+|              |
+|              +- EConversion str
+|              |
+|              `- EName b
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

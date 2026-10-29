@@ -1,0 +1,350 @@
+Program
+|
++- Function classifica_nota
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TStr
+|  |
+|  `- SIf
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName n
+|     |  |  |
+|     |  |  `- Comparison GreaterEqual
+|     |  |     |
+|     |  |     `- EInt 90
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "A"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName n
+|     |  |  |
+|     |  |  `- Comparison GreaterEqual
+|     |  |     |
+|     |  |     `- EInt 80
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "B"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName n
+|     |  |  |
+|     |  |  `- Comparison GreaterEqual
+|     |  |     |
+|     |  |     `- EInt 70
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "C"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName n
+|     |  |  |
+|     |  |  `- Comparison GreaterEqual
+|     |  |     |
+|     |  |     `- EInt 60
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "D"
+|     |
+|     `- Else
+|        |
+|        `- SReturn
+|           |
+|           `- EString "F"
+|
++- Function sinal
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter x
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TStr
+|  |
+|  `- SIf
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName x
+|     |  |  |
+|     |  |  `- Comparison Greater
+|     |  |     |
+|     |  |     `- EInt 0
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "positivo"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName x
+|     |  |  |
+|     |  |  `- Comparison Less
+|     |  |     |
+|     |  |     `- EInt 0
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "negativo"
+|     |
+|     `- Else
+|        |
+|        `- SReturn
+|           |
+|           `- EString "zero"
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_nota
+|  |        |
+|  |        `- EInt 95
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_nota
+|  |        |
+|  |        `- EInt 83
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_nota
+|  |        |
+|  |        `- EInt 72
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_nota
+|  |        |
+|  |        `- EInt 65
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_nota
+|  |        |
+|  |        `- EInt 40
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName sinal
+|  |        |
+|  |        `- EInt 10
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName sinal
+|  |        |
+|  |        `- EUnary Negative
+|  |           |
+|  |           `- EInt 3
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName sinal
+|  |        |
+|  |        `- EInt 0
+|  |
+|  +- SAssign x
+|  |  |
+|  |  `- EInt 7
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName x
+|  |     |  |
+|  |     |  `- Comparison Greater
+|  |     |     |
+|  |     |     `- EInt 5
+|  |     |
+|  |     `- SExpr
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName print
+|  |           |
+|  |           `- EString "maior que 5"
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EInt 3
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EInt 7
+|  |
+|  +- SIf
+|  |  |
+|  |  +- Branch
+|  |  |  |
+|  |  |  +- ECompare
+|  |  |  |  |
+|  |  |  |  +- EName a
+|  |  |  |  |
+|  |  |  |  `- Comparison Less
+|  |  |  |     |
+|  |  |  |     `- EName b
+|  |  |  |
+|  |  |  `- SIf
+|  |  |     |
+|  |  |     +- Branch
+|  |  |     |  |
+|  |  |     |  +- ECompare
+|  |  |     |  |  |
+|  |  |     |  |  +- EName a
+|  |  |     |  |  |
+|  |  |     |  |  `- Comparison Greater
+|  |  |     |  |     |
+|  |  |     |  |     `- EInt 0
+|  |  |     |  |
+|  |  |     |  `- SExpr
+|  |  |     |     |
+|  |  |     |     `- ECall
+|  |  |     |        |
+|  |  |     |        +- EName print
+|  |  |     |        |
+|  |  |     |        `- EString "a entre 0 e b"
+|  |  |     |
+|  |  |     `- Else
+|  |  |        |
+|  |  |        `- SExpr
+|  |  |           |
+|  |  |           `- ECall
+|  |  |              |
+|  |  |              +- EName print
+|  |  |              |
+|  |  |              `- EString "a negativo e menor que b"
+|  |  |
+|  |  `- Else
+|  |     |
+|  |     `- SExpr
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName print
+|  |           |
+|  |           `- EString "a >= b"
+|  |
+|  +- SAssign resultado
+|  |  |
+|  |  `- EConditional
+|  |     |
+|  |     +- EString "par"
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EBinOp Modulo
+|  |     |  |  |
+|  |     |  |  +- EName x
+|  |     |  |  |
+|  |     |  |  `- EInt 2
+|  |     |  |
+|  |     |  `- Comparison Equal
+|  |     |     |
+|  |     |     `- EInt 0
+|  |     |
+|  |     `- EString "impar"
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- EName resultado
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

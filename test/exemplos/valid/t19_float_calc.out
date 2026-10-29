@@ -1,0 +1,294 @@
+Program
+|
++- Function classifica_imc
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter imc
+|  |     |
+|  |     `- TFloat
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TStr
+|  |
+|  `- SIf
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName imc
+|     |  |  |
+|     |  |  `- Comparison Less
+|     |  |     |
+|     |  |     `- EFloat 18.5
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "abaixo do peso"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName imc
+|     |  |  |
+|     |  |  `- Comparison Less
+|     |  |     |
+|     |  |     `- EFloat 25.0
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "peso normal"
+|     |
+|     +- Branch
+|     |  |
+|     |  +- ECompare
+|     |  |  |
+|     |  |  +- EName imc
+|     |  |  |
+|     |  |  `- Comparison Less
+|     |  |     |
+|     |  |     `- EFloat 30.0
+|     |  |
+|     |  `- SReturn
+|     |     |
+|     |     `- EString "sobrepeso"
+|     |
+|     `- Else
+|        |
+|        `- SReturn
+|           |
+|           `- EString "obesidade"
+|
++- Function media
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter xs
+|  |     |
+|  |     `- TList
+|  |        |
+|  |        `- TFloat
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TFloat
+|  |
+|  +- SAssign s
+|  |  |
+|  |  `- EFloat 0.0
+|  |
+|  +- SFor x
+|  |  |
+|  |  +- EName xs
+|  |  |
+|  |  `- SAssign s
+|  |     |
+|  |     `- EBinOp Add
+|  |        |
+|  |        +- EName s
+|  |        |
+|  |        `- EName x
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Divide
+|        |
+|        +- EName s
+|        |
+|        `- ECall
+|           |
+|           +- EConversion float
+|           |
+|           `- ECall
+|              |
+|              +- EName len
+|              |
+|              `- EName xs
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign pi
+|  |  |
+|  |  `- EFloat 3.14159
+|  |
+|  +- SAssign r
+|  |  |
+|  |  `- EFloat 5.0
+|  |
+|  +- SAssign area
+|  |  |
+|  |  `- EBinOp Multiply
+|  |     |
+|  |     +- EBinOp Multiply
+|  |     |  |
+|  |     |  +- EName pi
+|  |     |  |
+|  |     |  `- EName r
+|  |     |
+|  |     `- EName r
+|  |
+|  +- SAssign circ
+|  |  |
+|  |  `- EBinOp Multiply
+|  |     |
+|  |     +- EBinOp Multiply
+|  |     |  |
+|  |     |  +- EFloat 2.0
+|  |     |  |
+|  |     |  `- EName pi
+|  |     |
+|  |     `- EName r
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName area
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName circ
+|  |
+|  +- SAssign peso
+|  |  |
+|  |  `- EFloat 70.0
+|  |
+|  +- SAssign altura
+|  |  |
+|  |  `- EFloat 1.75
+|  |
+|  +- SAssign imc
+|  |  |
+|  |  `- EBinOp Divide
+|  |     |
+|  |     +- EName peso
+|  |     |
+|  |     `- EBinOp Multiply
+|  |        |
+|  |        +- EName altura
+|  |        |
+|  |        `- EName altura
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName imc
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName classifica_imc
+|  |        |
+|  |        `- EName imc
+|  |
+|  +- SAssign notas
+|  |  |
+|  |  `- EList
+|  |     |
+|  |     +- EFloat 7.5
+|  |     |
+|  |     +- EFloat 8.0
+|  |     |
+|  |     +- EFloat 9.5
+|  |     |
+|  |     +- EFloat 6.0
+|  |     |
+|  |     `- EFloat 8.5
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName media
+|  |           |
+|  |           `- EName notas
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EBinOp Power
+|  |           |
+|  |           +- EFloat 2.0
+|  |           |
+|  |           `- EFloat 0.5
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- EBinOp Divide
+|              |
+|              +- ECall
+|              |  |
+|              |  +- EConversion float
+|              |  |
+|              |  `- EInt 10
+|              |
+|              `- ECall
+|                 |
+|                 +- EConversion float
+|                 |
+|                 `- EInt 3
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

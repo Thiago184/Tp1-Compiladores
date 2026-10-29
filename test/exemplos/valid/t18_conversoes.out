@@ -1,0 +1,176 @@
+Program
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SAssign n
+|  |  |
+|  |  `- EInt 42
+|  |
+|  +- SAssign f
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion float
+|  |     |
+|  |     `- EName n
+|  |
+|  +- SAssign s
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion str
+|  |     |
+|  |     `- EName n
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion bool
+|  |     |
+|  |     `- EName n
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName f
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EName s
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName b
+|  |
+|  +- SAssign x
+|  |  |
+|  |  `- EFloat 3.9
+|  |
+|  +- SAssign ni
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion int
+|  |     |
+|  |     `- EName x
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- EName ni
+|  |
+|  +- SAssign zero
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion bool
+|  |           |
+|  |           `- EName zero
+|  |
+|  +- SAssign sf
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EConversion str
+|  |     |
+|  |     `- EFloat 2.71
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- EName sf
+|  |
+|  +- SAssign si
+|  |  |
+|  |  `- EString "123"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion int
+|  |           |
+|  |           `- EName si
+|  |
+|  +- SAssign sf2
+|  |  |
+|  |  `- EString "9.81"
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EConversion float
+|              |
+|              `- EName sf2
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

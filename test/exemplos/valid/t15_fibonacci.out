@@ -1,0 +1,192 @@
+Program
+|
++- Function fib_rec
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName n
+|  |     |  |
+|  |     |  `- Comparison LessEqual
+|  |     |     |
+|  |     |     `- EInt 1
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EName n
+|  |
+|  `- SReturn
+|     |
+|     `- EBinOp Add
+|        |
+|        +- ECall
+|        |  |
+|        |  +- EName fib_rec
+|        |  |
+|        |  `- EBinOp Subtract
+|        |     |
+|        |     +- EName n
+|        |     |
+|        |     `- EInt 1
+|        |
+|        `- ECall
+|           |
+|           +- EName fib_rec
+|           |
+|           `- EBinOp Subtract
+|              |
+|              +- EName n
+|              |
+|              `- EInt 2
+|
++- Function fib_iter
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter n
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SIf
+|  |  |
+|  |  `- Branch
+|  |     |
+|  |     +- ECompare
+|  |     |  |
+|  |     |  +- EName n
+|  |     |  |
+|  |     |  `- Comparison LessEqual
+|  |     |     |
+|  |     |     `- EInt 1
+|  |     |
+|  |     `- SReturn
+|  |        |
+|  |        `- EName n
+|  |
+|  +- SAssign a
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SAssign b
+|  |  |
+|  |  `- EInt 1
+|  |
+|  +- SAssign i
+|  |  |
+|  |  `- EInt 2
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName i
+|  |  |  |
+|  |  |  `- Comparison LessEqual
+|  |  |     |
+|  |  |     `- EName n
+|  |  |
+|  |  +- SAssign c
+|  |  |  |
+|  |  |  `- EBinOp Add
+|  |  |     |
+|  |  |     +- EName a
+|  |  |     |
+|  |  |     `- EName b
+|  |  |
+|  |  +- SAssign a
+|  |  |  |
+|  |  |  `- EName b
+|  |  |
+|  |  +- SAssign b
+|  |  |  |
+|  |  |  `- EName c
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName i
+|  |     |
+|  |     `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EName b
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SFor i
+|  |  |
+|  |  +- ECall
+|  |  |  |
+|  |  |  +- EName range
+|  |  |  |
+|  |  |  `- EInt 11
+|  |  |
+|  |  `- SExpr
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EName print
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EConversion str
+|  |           |
+|  |           `- ECall
+|  |              |
+|  |              +- EName fib_rec
+|  |              |
+|  |              `- EName i
+|  |
+|  `- SFor i
+|     |
+|     +- ECall
+|     |  |
+|     |  +- EName range
+|     |  |
+|     |  `- EInt 11
+|     |
+|     `- SExpr
+|        |
+|        `- ECall
+|           |
+|           +- EName print
+|           |
+|           `- ECall
+|              |
+|              +- EConversion str
+|              |
+|              `- ECall
+|                 |
+|                 +- EName fib_iter
+|                 |
+|                 `- EName i
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

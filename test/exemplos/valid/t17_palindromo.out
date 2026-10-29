@@ -1,0 +1,208 @@
+Program
+|
++- Function palindromo
+|  |
+|  +- Parameters
+|  |  |
+|  |  `- Parameter s
+|  |     |
+|  |     `- TStr
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TBool
+|  |
+|  +- SAssign n
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName len
+|  |     |
+|  |     `- EName s
+|  |
+|  +- SAssign i
+|  |  |
+|  |  `- EInt 0
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName i
+|  |  |  |
+|  |  |  `- Comparison Less
+|  |  |     |
+|  |  |     `- EBinOp FloorDivide
+|  |  |        |
+|  |  |        +- EName n
+|  |  |        |
+|  |  |        `- EInt 2
+|  |  |
+|  |  +- SIf
+|  |  |  |
+|  |  |  `- Branch
+|  |  |     |
+|  |  |     +- ECompare
+|  |  |     |  |
+|  |  |     |  +- EIndex
+|  |  |     |  |  |
+|  |  |     |  |  +- EName s
+|  |  |     |  |  |
+|  |  |     |  |  `- EName i
+|  |  |     |  |
+|  |  |     |  `- Comparison NotEqual
+|  |  |     |     |
+|  |  |     |     `- EIndex
+|  |  |     |        |
+|  |  |     |        +- EName s
+|  |  |     |        |
+|  |  |     |        `- EBinOp Subtract
+|  |  |     |           |
+|  |  |     |           +- EBinOp Subtract
+|  |  |     |           |  |
+|  |  |     |           |  +- EName n
+|  |  |     |           |  |
+|  |  |     |           |  `- EInt 1
+|  |  |     |           |
+|  |  |     |           `- EName i
+|  |  |     |
+|  |  |     `- SReturn
+|  |  |        |
+|  |  |        `- EBool False
+|  |  |
+|  |  `- SAugAssign Add
+|  |     |
+|  |     +- TargetName i
+|  |     |
+|  |     `- EInt 1
+|  |
+|  `- SReturn
+|     |
+|     `- EBool True
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString "radar"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString "arara"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString "python"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString ""
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString "a"
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName palindromo
+|  |           |
+|  |           `- EString "ab"
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName palindromo
+|              |
+|              `- EString "aba"
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

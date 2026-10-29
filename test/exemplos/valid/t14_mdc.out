@@ -1,0 +1,152 @@
+Program
+|
++- Function mdc
+|  |
+|  +- Parameters
+|  |  |
+|  |  +- Parameter a
+|  |  |  |
+|  |  |  `- TInt
+|  |  |
+|  |  `- Parameter b
+|  |     |
+|  |     `- TInt
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TInt
+|  |
+|  +- SWhile
+|  |  |
+|  |  +- ECompare
+|  |  |  |
+|  |  |  +- EName b
+|  |  |  |
+|  |  |  `- Comparison NotEqual
+|  |  |     |
+|  |  |     `- EInt 0
+|  |  |
+|  |  +- SAssign t
+|  |  |  |
+|  |  |  `- EName b
+|  |  |
+|  |  +- SAssign b
+|  |  |  |
+|  |  |  `- EBinOp Modulo
+|  |  |     |
+|  |  |     +- EName a
+|  |  |     |
+|  |  |     `- EName b
+|  |  |
+|  |  `- SAssign a
+|  |     |
+|  |     `- EName t
+|  |
+|  `- SReturn
+|     |
+|     `- EName a
+|
++- Function main
+|  |
+|  +- Parameters
+|  |
+|  +- ReturnType
+|  |  |
+|  |  `- TNone
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName mdc
+|  |           |
+|  |           +- EInt 48
+|  |           |
+|  |           `- EInt 18
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName mdc
+|  |           |
+|  |           +- EInt 100
+|  |           |
+|  |           `- EInt 75
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName mdc
+|  |           |
+|  |           +- EInt 17
+|  |           |
+|  |           `- EInt 13
+|  |
+|  +- SExpr
+|  |  |
+|  |  `- ECall
+|  |     |
+|  |     +- EName print
+|  |     |
+|  |     `- ECall
+|  |        |
+|  |        +- EConversion str
+|  |        |
+|  |        `- ECall
+|  |           |
+|  |           +- EName mdc
+|  |           |
+|  |           +- EInt 0
+|  |           |
+|  |           `- EInt 5
+|  |
+|  `- SExpr
+|     |
+|     `- ECall
+|        |
+|        +- EName print
+|        |
+|        `- ECall
+|           |
+|           +- EConversion str
+|           |
+|           `- ECall
+|              |
+|              +- EName mdc
+|              |
+|              +- EInt 7
+|              |
+|              `- EInt 7
+|
+`- SExpr
+   |
+   `- ECall
+      |
+      `- EName main
+

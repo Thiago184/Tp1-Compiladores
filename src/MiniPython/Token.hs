@@ -2,7 +2,6 @@ module MiniPython.Token (Token (..), LocatedToken, renderToken, renderTokens) wh
 
 import MiniPython.Source (Located (..), eofPos, renderPos)
 
-
 -- Integer preserva inteiros de precisao arbitraria.
 data Token
   = TkIntLit Integer | TkFloatLit Double | TkStrLit String
