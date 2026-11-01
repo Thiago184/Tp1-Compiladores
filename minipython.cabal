@@ -118,3 +118,10 @@ executable mpyc
     -- Base language which the package is written in.
     default-language: Haskell2010
 
+extra-source-files:
+    test/exemplos/valid/*.mpy
+    test/exemplos/valid/*.out
+    test/exemplos/invalid/lexical/*.mpy
+    test/exemplos/invalid/lexical/*.err
+    test/exemplos/invalid/syntax/*.mpy
+    test/exemplos/invalid/syntax/*.err
